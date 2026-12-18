@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Swarnendu Jana — Observational High-Energy Astrophysicist studying neutron stars, X-ray pulsars, and LMXBs.">
+<meta name="description" content="Swarnendu Jana — Observational High-Energy Astrophysicist studying X-ray binaries, blazar variability and QPOs, gravitational waves, and machine learning in astronomy.">
 <title>Swarnendu Jana | High-Energy Astrophysics</title>
 
 <!-- Google Fonts -->
@@ -37,10 +37,10 @@ html {
 /* ---------- THEME TOKENS ---------- */
 :root {
   --bg: #050814;
-  --surface: rgba(13, 19, 36, 0.72);
-  --surface-hover: rgba(20, 29, 54, 0.85);
-  --border: rgba(148, 163, 184, 0.16);
-  --border-hover: rgba(56, 189, 248, 0.5);
+  --surface: rgba(11, 17, 34, 0.72);
+  --surface-hover: rgba(18, 28, 52, 0.86);
+  --border: rgba(148, 163, 184, 0.18);
+  --border-hover: rgba(56, 189, 248, 0.55);
 
   --text: #f1f5f9;
   --text-dim: #cbd5e1;
@@ -51,9 +51,9 @@ html {
   --accent-text: #04101f;
 
   --nav-bg: rgba(5, 8, 20, 0.72);
-  --overlay: radial-gradient(circle at 50% 25%, rgba(5, 8, 20, 0.45), rgba(5, 8, 20, 0.88) 78%);
+  --overlay: radial-gradient(circle at 50% 35%, rgba(5, 8, 20, 0.25), rgba(5, 8, 20, 0.74) 85%);
   --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
-  --hero-shadow: 0 4px 28px rgba(0, 0, 0, 0.65);
+  --hero-shadow: 0 4px 28px rgba(0, 0, 0, 0.75);
 
   --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
   --font-body: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
@@ -76,7 +76,7 @@ html[data-theme="light"] {
   --accent-text: #ffffff;
 
   --nav-bg: rgba(248, 250, 252, 0.84);
-  --overlay: linear-gradient(180deg, rgba(248, 250, 252, 0.78) 0%, rgba(248, 250, 252, 0.92) 70%);
+  --overlay: linear-gradient(180deg, rgba(248, 250, 252, 0.72) 0%, rgba(248, 250, 252, 0.9) 78%);
   --shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
   --hero-shadow: none;
 }
@@ -97,23 +97,30 @@ a {
   transition: color 0.2s ease, opacity 0.2s ease;
 }
 
-/* ---------- BACKGROUND LAYERS ---------- */
-#nasa-bg {
+/* ---------- BACKGROUND VIDEO LAYER ---------- */
+#bg-media {
   position: fixed;
   inset: 0;
   z-index: -3;
-  background-image: url('assets/BHW_Disk_and_Corona.gif');
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  opacity: 0.9;
+  overflow: hidden;
+  /* Automatic fallback if video files are missing or still loading */
+  background: var(--bg) url('assets/BHW_Disk_and_Corona.gif') center / cover no-repeat;
 }
 
-#nasa-bg::after {
+#bg-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+#bg-media::after {
   content: "";
   position: absolute;
   inset: 0;
   background: var(--overlay);
+  pointer-events: none;
   transition: background 0.3s ease;
 }
 
@@ -124,7 +131,7 @@ a {
   height: 100%;
   z-index: -2;
   pointer-events: none;
-  opacity: 0.55;
+  opacity: 0.45;
 }
 
 /* ---------- LAYOUT CONTAINER ---------- */
@@ -306,9 +313,10 @@ html[data-theme="light"] .theme-toggle .sun { display: block; }
 .hero-subtitle {
   font-size: clamp(1.05rem, 2vw, 1.22rem);
   color: var(--text-dim);
-  max-width: 640px;
-  margin: 0 auto 34px;
+  max-width: 650px;
+  margin: 0 auto 36px;
   line-height: 1.75;
+  text-shadow: var(--hero-shadow);
 }
 
 .hero-cta {
@@ -316,7 +324,6 @@ html[data-theme="light"] .theme-toggle .sun { display: block; }
   flex-wrap: wrap;
   justify-content: center;
   gap: 14px;
-  margin-bottom: 48px;
 }
 
 .btn {
@@ -354,33 +361,6 @@ html[data-theme="light"] .theme-toggle .sun { display: block; }
 .btn-secondary:hover {
   border-color: var(--accent);
   transform: translateY(-2px);
-}
-
-.missions-strip {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  gap: 10px;
-}
-
-.missions-label {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--text-muted);
-  margin-right: 4px;
-}
-
-.mission-tag {
-  font-family: var(--font-mono);
-  font-size: 0.76rem;
-  padding: 5px 11px;
-  border-radius: 6px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  color: var(--text-dim);
 }
 
 /* ---------- SECTIONS ---------- */
@@ -535,10 +515,11 @@ section {
 
 .card h3 {
   font-family: var(--font-display);
-  font-size: 1.18rem;
+  font-size: 1.15rem;
   font-weight: 600;
   margin-bottom: 10px;
   color: var(--text);
+  line-height: 1.35;
 }
 
 .card p {
@@ -741,7 +722,7 @@ section {
   text-decoration: underline;
 }
 
-/* ---------- VISITOR COUNTER ---------- */
+/* ---------- VISITOR COUNTER & MAP ---------- */
 .visitor-block {
   margin-top: 32px;
   padding-top: 28px;
@@ -749,7 +730,7 @@ section {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
   text-align: center;
 }
 
@@ -764,6 +745,31 @@ section {
 .visitor-block img {
   max-width: 100%;
   height: auto;
+  border-radius: 6px;
+}
+
+.visitor-map-slot {
+  width: 100%;
+  max-width: 420px;
+  min-height: 90px;
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px dashed var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.visitor-map-slot:has(a),
+.visitor-map-slot:has(img),
+.visitor-map-slot:has(script),
+.visitor-map-slot:has(iframe) {
+  border-style: solid;
+  padding: 10px;
 }
 
 /* ---------- FOOTER ---------- */
@@ -781,7 +787,7 @@ footer {
   max-width: 680px;
   margin: 10px auto 0;
   line-height: 1.6;
-  opacity: 0.8;
+  opacity: 0.85;
 }
 
 /* ---------- REVEAL ANIMATION ---------- */
@@ -859,7 +865,14 @@ footer {
 
 <body>
 
-<div id="nasa-bg" aria-hidden="true"></div>
+<!-- BACKGROUND ACCRETION VIDEO (falls back to assets/BHW_Disk_and_Corona.gif if missing) -->
+<div id="bg-media" aria-hidden="true">
+  <video id="bg-video" autoplay loop muted playsinline preload="auto" poster="assets/BHW_Disk_and_Corona.gif">
+    <source src="assets/roche_lobe_accretion.webm" type="video/webm">
+    <source src="assets/roche_lobe_accretion.mp4" type="video/mp4">
+  </video>
+</div>
+
 <canvas id="stars" aria-hidden="true"></canvas>
 
 <header>
@@ -911,23 +924,13 @@ footer {
       <div class="hero-badge">Observational High-Energy Astrophysics</div>
       <h1>Swarnendu <span>Jana</span></h1>
       <p class="hero-subtitle">
-        Probing extreme physics around accreting neutron stars, X-ray pulsars, and Low-Mass X-ray Binaries through multi-mission space-based X-ray observations.
+        Exploring X-ray binaries, multiwavelength blazar variability and quasi-periodic oscillations, gravitational waves, and machine learning applications in astronomy.
       </p>
 
       <div class="hero-cta">
         <a href="#research" class="btn btn-primary">Explore Research</a>
         <a href="#publications" class="btn btn-secondary">Publications</a>
         <a href="#contact" class="btn btn-secondary">Contact</a>
-      </div>
-
-      <div class="missions-strip" aria-label="Space X-ray Observatories">
-        <span class="missions-label">Observatories</span>
-        <span class="mission-tag">XMM-Newton</span>
-        <span class="mission-tag">NuSTAR</span>
-        <span class="mission-tag">NICER</span>
-        <span class="mission-tag">Swift</span>
-        <span class="mission-tag">Suzaku</span>
-        <span class="mission-tag">IXPE</span>
       </div>
     </div>
   </section>
@@ -959,11 +962,11 @@ footer {
             </li>
             <li>
               <span class="profile-key">Primary Focus</span>
-              <span class="profile-val">Neutron Star LMXBs (Atoll &amp; Z-track), X-ray Pulsars</span>
+              <span class="profile-val">X-ray Binaries, Blazar Variability &amp; QPOs, Gravitational Waves, ML in Astronomy</span>
             </li>
             <li>
               <span class="profile-key">Methodology</span>
-              <span class="profile-val">X-ray Spectroscopy, Timing &amp; Polarimetry</span>
+              <span class="profile-val">Multiwavelength Timing, Spectral Analysis &amp; Machine Learning</span>
             </li>
             <li>
               <span class="profile-key">Academic Profile</span>
@@ -988,38 +991,32 @@ footer {
       <div class="grid reveal">
         <article class="card">
           <span class="card-index">01</span>
-          <h3>Thermonuclear X-ray Bursts</h3>
-          <p>Investigating unstable nuclear burning on neutron star surfaces.</p>
+          <h3>X-ray Binaries</h3>
+          <p>Observational spectral, timing, and accretion studies of compact binary systems.</p>
         </article>
 
         <article class="card">
           <span class="card-index">02</span>
-          <h3>Neutron Star Physics</h3>
-          <p>Photospheres, atmospheres, equation of state, and accretion processes.</p>
+          <h3>Multiwavelength Flux &amp; Spectral Variability of Blazars</h3>
+          <p>Investigating flux and spectral variability of blazars across diverse timescales.</p>
         </article>
 
         <article class="card">
           <span class="card-index">03</span>
-          <h3>XMM-Newton Analysis</h3>
-          <p>Timing and spectral analysis of compact objects.</p>
+          <h3>Quasi-Periodic Oscillations (QPOs) in Blazar Light Curves</h3>
+          <p>Searching for and characterizing periodic and quasi-periodic signatures in blazar light curves.</p>
         </article>
 
         <article class="card">
           <span class="card-index">04</span>
-          <h3>IXPE Polarimetry</h3>
-          <p>Exploring polarization signatures in high-energy sources.</p>
+          <h3>Gravitational Waves</h3>
+          <p>Compact-object astrophysics and multi-messenger phenomena associated with gravitational waves.</p>
         </article>
 
         <article class="card">
           <span class="card-index">05</span>
-          <h3>Accretion Physics</h3>
-          <p>Disk dynamics and energy release around compact objects.</p>
-        </article>
-
-        <article class="card">
-          <span class="card-index">06</span>
-          <h3>High-Energy Astrophysics</h3>
-          <p>Observational studies of extreme astrophysical environments.</p>
+          <h3>Applications of Machine Learning to Astronomy</h3>
+          <p>Applying data-driven and machine learning techniques to astronomical time-series and spectral datasets.</p>
         </article>
       </div>
     </div>
@@ -1153,20 +1150,15 @@ footer {
           </div>
         </div>
 
-        <!--
-          VISITOR COUNTER (by country):
-          1. Go to https://flagcounter.com/free (no signup needed)
-          2. Pick your flag size/style, click "Get your Flag Counter"
-          3. It gives you an HTML snippet like:
-               <a href="https://info.flagcounter.com/xxxx"><img src="https://s11.flagcounter.com/count2/xxxx/..." /></a>
-          4. Replace the FLAG COUNTER SNIPPET GOES HERE comment below with that exact snippet
-        -->
         <div class="visitor-block">
           <p>Total Visitors</p>
           <img src="https://api.visitorbadge.io/api/visitors?path=swarnendujana-portfolio&label=Visitors&countColor=%2338bdf8&style=flat" alt="Visitor count">
 
           <p>Visitors by Country</p>
-          <!-- FLAG COUNTER SNIPPET GOES HERE (see instructions above) -->
+          <div class="visitor-map-slot" id="visitorMap">
+            <!-- PASTE YOUR FLAG COUNTER (FLAG MAP) OR MAPMYVISITORS EMBED SNIPPET HERE -->
+            <span>Paste your Flag Map or MapMyVisitors embed code inside <code>#visitorMap</code> to display the live map.</span>
+          </div>
         </div>
       </div>
     </div>
@@ -1186,11 +1178,30 @@ footer {
 <footer>
   <div class="container">
     <p>&copy; 2026 Swarnendu Jana &middot; High-Energy Astrophysics Research</p>
-    <p class="bg-credit">Background visualization: NASA accretion disk and corona animation.</p>
+    <p class="bg-credit">Background visualization credit: NASA's Goddard Space Flight Center Conceptual Image Lab (update if using another source).</p>
   </div>
 </footer>
 
 <script>
+// ---------- BACKGROUND VIDEO HANDLING ----------
+const bgVideo = document.getElementById("bg-video");
+if (bgVideo) {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    bgVideo.pause();
+  }
+  // Hide broken video element cleanly so fallback background GIF stays visible
+  const sources = bgVideo.querySelectorAll("source");
+  let failedSources = 0;
+  sources.forEach(src => {
+    src.addEventListener("error", () => {
+      failedSources++;
+      if (failedSources >= sources.length) {
+        bgVideo.style.display = "none";
+      }
+    });
+  });
+}
+
 // ---------- STARFIELD CANVAS ----------
 const canvas = document.getElementById("stars");
 const ctx = canvas.getContext("2d");
@@ -1202,13 +1213,13 @@ function initCanvas() {
   canvas.height = window.innerHeight * dpr;
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-  const count = Math.min(200, Math.floor((window.innerWidth * window.innerHeight) / 7500));
+  const count = Math.min(160, Math.floor((window.innerWidth * window.innerHeight) / 9000));
   stars = Array.from({ length: count }, () => ({
     x: Math.random() * window.innerWidth,
     y: Math.random() * window.innerHeight,
     r: Math.random() * 1.4 + 0.3,
-    v: Math.random() * 0.25 + 0.08,
-    a: Math.random() * 0.65 + 0.25
+    v: Math.random() * 0.22 + 0.06,
+    a: Math.random() * 0.6 + 0.2
   }));
 }
 
@@ -1220,7 +1231,7 @@ function animateStars() {
     ctx.beginPath();
     ctx.arc(star.x, star.y, star.r, 0, Math.PI * 2);
     ctx.fillStyle = isLight
-      ? `rgba(15, 23, 42, ${star.a * 0.25})`
+      ? `rgba(15, 23, 42, ${star.a * 0.22})`
       : `rgba(226, 232, 240, ${star.a})`;
     ctx.fill();
 
