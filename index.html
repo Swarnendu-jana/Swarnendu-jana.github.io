@@ -3,11 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Swarnendu Jana — Observational High-Energy Astrophysicist studying neutron stars, X-ray pulsars, and LMXBs.">
+<title>Swarnendu Jana | High-Energy Astrophysics</title>
 
-<title>Swarnendu Jana | Researcher</title>
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 
 <script>
-  // Apply saved theme before CSS renders, so there's no flash of the wrong theme
+  // Apply saved theme before CSS renders to avoid flash of wrong theme
   (function(){
     var saved = localStorage.getItem('theme');
     var prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
@@ -17,620 +22,1284 @@
 </script>
 
 <style>
-
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:'Segoe UI',sans-serif;
+/* ---------- RESET & BASE ---------- */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-html{
-    scroll-behavior:smooth;
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
 }
 
-/* ---------- THEME VARIABLES ---------- */
-:root{
-    --bg:#050816;
-    --text:#fff;
-    --text-dim:#ddd;
-    --text-faint:#aaa;
-    --accent:#4cc9f0;
-    --accent-text:#000;
-    --nav-bg:rgba(0,0,0,0.35);
-    --card-bg:rgba(255,255,255,0.06);
-    --card-border:rgba(255,255,255,0.12);
-    --overlay:rgba(5,8,22,0.35);
+/* ---------- THEME TOKENS ---------- */
+:root {
+  --bg: #050814;
+  --surface: rgba(13, 19, 36, 0.72);
+  --surface-hover: rgba(20, 29, 54, 0.85);
+  --border: rgba(148, 163, 184, 0.16);
+  --border-hover: rgba(56, 189, 248, 0.5);
+
+  --text: #f1f5f9;
+  --text-dim: #cbd5e1;
+  --text-muted: #94a3b8;
+
+  --accent: #38bdf8;
+  --accent-soft: rgba(56, 189, 248, 0.12);
+  --accent-text: #04101f;
+
+  --nav-bg: rgba(5, 8, 20, 0.72);
+  --overlay: radial-gradient(circle at 50% 25%, rgba(5, 8, 20, 0.45), rgba(5, 8, 20, 0.88) 78%);
+  --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+  --hero-shadow: 0 4px 28px rgba(0, 0, 0, 0.65);
+
+  --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-body: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 }
 
-html[data-theme="light"]{
-    --bg:#f4f6fb;
-    --text:#12141c;
-    --text-dim:#3a3d4a;
-    --text-faint:#6b6f80;
-    --accent:#0f7fa8;
-    --accent-text:#fff;
-    --nav-bg:rgba(255,255,255,0.8);
-    --card-bg:rgba(15,20,35,0.05);
-    --card-border:rgba(15,20,35,0.14);
-    --overlay:rgba(244,246,251,0.55);
+html[data-theme="light"] {
+  --bg: #f8fafc;
+  --surface: rgba(255, 255, 255, 0.86);
+  --surface-hover: rgba(255, 255, 255, 0.98);
+  --border: rgba(15, 23, 42, 0.11);
+  --border-hover: rgba(2, 132, 199, 0.45);
+
+  --text: #0f172a;
+  --text-dim: #334155;
+  --text-muted: #64748b;
+
+  --accent: #0284c7;
+  --accent-soft: rgba(2, 132, 199, 0.1);
+  --accent-text: #ffffff;
+
+  --nav-bg: rgba(248, 250, 252, 0.84);
+  --overlay: linear-gradient(180deg, rgba(248, 250, 252, 0.78) 0%, rgba(248, 250, 252, 0.92) 70%);
+  --shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+  --hero-shadow: none;
 }
 
-body{
-    background:var(--bg);
-    color:var(--text);
-    overflow-x:hidden;
-    transition:background 0.25s ease, color 0.25s ease;
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  transition: background 0.3s ease, color 0.3s ease;
 }
 
-/* STAR BACKGROUND */
-
-#stars{
-    position:fixed;
-    width:100%;
-    height:100%;
-    top:0;
-    left:0;
-    z-index:-2;
-    opacity:0.5;
+a {
+  color: var(--accent);
+  text-decoration: none;
+  transition: color 0.2s ease, opacity 0.2s ease;
 }
 
-/* NASA BACKGROUND IMAGE */
-
-#nasa-bg{
-    position:fixed;
-    inset:0;
-    z-index:-3;
-    background-image:url('assets/BHW_Disk_and_Corona.gif');
-    background-size:cover;
-    background-position:center;
-    background-repeat:no-repeat;
-    opacity:0.9;
+/* ---------- BACKGROUND LAYERS ---------- */
+#nasa-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -3;
+  background-image: url('assets/BHW_Disk_and_Corona.gif');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0.9;
 }
 
-#nasa-bg::after{
-    content:"";
-    position:absolute;
-    inset:0;
-    background:var(--overlay);
+#nasa-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--overlay);
+  transition: background 0.3s ease;
 }
 
-/* THEME TOGGLE BUTTON */
-
-.theme-toggle{
-    position:fixed;
-    top:18px;
-    right:18px;
-    z-index:1000;
-    width:42px;
-    height:42px;
-    border-radius:50%;
-    border:1px solid var(--card-border);
-    background:var(--nav-bg);
-    backdrop-filter:blur(10px);
-    color:var(--text);
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    cursor:pointer;
-}
-.theme-toggle:hover{ border-color:var(--accent); }
-.theme-toggle:active{ transform:scale(0.93); }
-.theme-toggle svg{ width:19px; height:19px; }
-.theme-toggle .sun{ display:none; }
-html[data-theme="light"] .theme-toggle .moon{ display:none; }
-html[data-theme="light"] .theme-toggle .sun{ display:block; }
-
-/* NAVBAR */
-
-nav{
-    position:fixed;
-    width:100%;
-    top:0;
-    backdrop-filter:blur(12px);
-    background:var(--nav-bg);
-    padding:15px 8%;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    z-index:999;
+#stars {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -2;
+  pointer-events: none;
+  opacity: 0.55;
 }
 
-.logo{
-    font-size:1.4rem;
-    font-weight:bold;
-    color:var(--accent);
+/* ---------- LAYOUT CONTAINER ---------- */
+.container {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 24px;
 }
 
-nav ul{
-    display:flex;
-    gap:25px;
-    list-style:none;
+/* ---------- NAVBAR ---------- */
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  background: var(--nav-bg);
+  border-bottom: 1px solid var(--border);
+  transition: background 0.3s ease, border-color 0.3s ease;
 }
 
-nav a{
-    color:var(--text);
-    text-decoration:none;
-    transition:0.3s;
+.nav-inner {
+  height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
 }
 
-nav a:hover{
-    color:var(--accent);
+.logo {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
 }
 
-/* HERO */
-
-.hero{
-    height:100vh;
-    display:flex;
-    flex-direction:column;
-    justify-content:center;
-    align-items:center;
-    text-align:center;
-    padding:20px;
+.logo-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 12px var(--accent);
 }
 
-.hero h1{
-    font-size:4rem;
-    margin-bottom:20px;
-    text-shadow:0 2px 20px rgba(0,0,0,0.6);
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 26px;
 }
 
-.hero span{
-    color:var(--accent);
+nav ul {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  list-style: none;
 }
 
-.hero p{
-    max-width:800px;
-    line-height:1.8;
-    color:var(--text-dim);
-    font-size:1.1rem;
-    text-shadow:0 1px 12px rgba(0,0,0,0.55);
+nav a {
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--text-dim);
+  position: relative;
+  padding: 4px 0;
 }
 
-.btn{
-    margin-top:30px;
-    padding:14px 30px;
-    background:var(--accent);
-    color:var(--accent-text);
-    border:none;
-    border-radius:30px;
-    font-weight:bold;
-    cursor:pointer;
-    text-decoration:none;
-    display:inline-block;
+nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 0;
+  height: 2px;
+  background: var(--accent);
+  transition: width 0.25s ease;
 }
 
-/* SECTION */
-
-section{
-    padding:100px 10%;
+nav a:hover,
+nav a.active {
+  color: var(--text);
 }
 
-.section-title{
-    font-size:2.5rem;
-    margin-bottom:40px;
-    color:var(--accent);
+nav a:hover::after,
+nav a.active::after {
+  width: 100%;
 }
 
-/* CARDS */
-
-.grid{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
-    gap:25px;
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
-.card{
-    background:var(--card-bg);
-    border:1px solid var(--card-border);
-    padding:25px;
-    border-radius:20px;
-    transition:0.3s;
-    backdrop-filter:blur(6px);
+.icon-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: border-color 0.2s ease, transform 0.15s ease, background 0.2s ease;
 }
 
-.card:hover{
-    transform:translateY(-8px);
-    border-color:var(--accent);
+.icon-btn:hover {
+  border-color: var(--accent);
 }
 
-.card h3{
-    margin-bottom:15px;
+.icon-btn:active {
+  transform: scale(0.94);
 }
 
-.photo-card img{
-    width:100%;
-    height:180px;
-    object-fit:cover;
-    border-radius:12px;
-    margin-bottom:15px;
-    background:var(--card-border);
+.icon-btn svg {
+  width: 18px;
+  height: 18px;
 }
 
-/* ABOUT */
+.theme-toggle .sun { display: none; }
+html[data-theme="light"] .theme-toggle .moon { display: none; }
+html[data-theme="light"] .theme-toggle .sun { display: block; }
 
-.about{
-    font-size:1.1rem;
-    line-height:1.8;
-    color:var(--text-dim);
+.menu-toggle {
+  display: none;
 }
 
-/* PUBLICATIONS */
-
-.pub{
-    margin-bottom:20px;
-    padding:20px;
-    background:var(--card-bg);
-    border-radius:15px;
-    backdrop-filter:blur(6px);
+/* ---------- HERO ---------- */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 120px 0 80px;
 }
 
-/* CONTACT */
-
-.contact{
-    text-align:center;
+.hero-content {
+  max-width: 780px;
+  margin: 0 auto;
+  text-align: center;
 }
 
-.contact p{
-    margin:10px 0;
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  backdrop-filter: blur(8px);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--accent);
+  letter-spacing: 0.03em;
+  margin-bottom: 24px;
 }
 
-/* VISITOR COUNTER */
-
-.visitor-block{
-    margin-top:35px;
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    gap:10px;
+.hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 6vw, 4.4rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  margin-bottom: 20px;
+  text-shadow: var(--hero-shadow);
 }
 
-.visitor-block p{
-    color:var(--text-faint);
-    font-size:0.85rem;
+.hero h1 span {
+  color: var(--accent);
 }
 
-.visitor-block img{
-    max-width:100%;
-    height:auto;
+.hero-subtitle {
+  font-size: clamp(1.05rem, 2vw, 1.22rem);
+  color: var(--text-dim);
+  max-width: 640px;
+  margin: 0 auto 34px;
+  line-height: 1.75;
 }
 
-/* FOOTER */
-
-footer{
-    text-align:center;
-    padding:40px;
-    color:var(--text-faint);
+.hero-cta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 48px;
 }
 
-.bg-credit{
-    font-size:0.72rem;
-    color:var(--text-faint);
-    max-width:700px;
-    margin:14px auto 0;
-    line-height:1.6;
-    opacity:0.75;
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 26px;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
 }
 
-.bg-credit a{
-    color:var(--accent);
+.btn-primary {
+  background: var(--accent);
+  color: var(--accent-text);
+  box-shadow: 0 6px 20px rgba(56, 189, 248, 0.25);
 }
 
-/* MOBILE */
-
-@media(max-width:768px){
-
-.hero h1{
-font-size:2.5rem;
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 26px rgba(56, 189, 248, 0.35);
 }
 
-nav ul{
-gap:12px;
-font-size:0.85rem;
+.btn-secondary {
+  background: var(--surface);
+  color: var(--text);
+  border-color: var(--border);
+  backdrop-filter: blur(8px);
 }
 
+.btn-secondary:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
 }
 
+.missions-strip {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+
+.missions-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  margin-right: 4px;
+}
+
+.mission-tag {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  padding: 5px 11px;
+  border-radius: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text-dim);
+}
+
+/* ---------- SECTIONS ---------- */
+section {
+  padding: 96px 0;
+}
+
+.section-header {
+  margin-bottom: 42px;
+}
+
+.section-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+  display: block;
+  margin-bottom: 8px;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.85rem, 3.5vw, 2.45rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--text);
+}
+
+/* ---------- ABOUT ---------- */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  gap: 32px;
+  align-items: start;
+}
+
+.about-prose {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 32px;
+  backdrop-filter: blur(10px);
+  box-shadow: var(--shadow);
+}
+
+.about-prose p {
+  color: var(--text-dim);
+  font-size: 1.02rem;
+  line-height: 1.85;
+}
+
+.about-prose p + p {
+  margin-top: 18px;
+}
+
+.profile-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 28px;
+  backdrop-filter: blur(10px);
+  box-shadow: var(--shadow);
+}
+
+.profile-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  margin-bottom: 18px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.profile-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.profile-list li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.profile-key {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.profile-val {
+  font-size: 0.95rem;
+  color: var(--text);
+  font-weight: 500;
+}
+
+/* ---------- CARDS & GRIDS ---------- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 22px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 28px;
+  border-radius: 16px;
+  backdrop-filter: blur(10px);
+  box-shadow: var(--shadow);
+  transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent), transparent);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  border-color: var(--border-hover);
+  background: var(--surface-hover);
+}
+
+.card:hover::before {
+  opacity: 1;
+}
+
+.card-index {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--accent);
+  background: var(--accent-soft);
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 6px;
+  margin-bottom: 14px;
+}
+
+.card h3 {
+  font-family: var(--font-display);
+  font-size: 1.18rem;
+  font-weight: 600;
+  margin-bottom: 10px;
+  color: var(--text);
+}
+
+.card p {
+  font-size: 0.95rem;
+  color: var(--text-dim);
+  line-height: 1.65;
+}
+
+/* ---------- PUBLICATIONS ---------- */
+.pub-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+  padding: 18px 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  backdrop-filter: blur(10px);
+}
+
+.pub-toolbar p {
+  font-size: 0.94rem;
+  color: var(--text-dim);
+}
+
+.pub-list {
+  display: grid;
+  gap: 18px;
+}
+
+.pub {
+  padding: 26px 28px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: 14px;
+  backdrop-filter: blur(10px);
+  box-shadow: var(--shadow);
+}
+
+.pub-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.pub h3 {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  color: var(--text);
+}
+
+.pub-badge {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  padding: 2px 9px;
+  border-radius: 999px;
+}
+
+.pub p {
+  color: var(--text-dim);
+  font-size: 0.95rem;
+}
+
+/* ---------- PHOTOGRAPHY ---------- */
+.photo-card {
+  padding: 16px;
+  cursor: pointer;
+}
+
+.photo-frame {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 16px;
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.08), rgba(148, 163, 184, 0.12));
+  border: 1px solid var(--border);
+}
+
+.photo-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.45s ease;
+}
+
+.photo-card:hover img {
+  transform: scale(1.05);
+}
+
+.photo-meta {
+  padding: 0 6px 6px;
+}
+
+.photo-meta h3 {
+  margin-bottom: 6px;
+}
+
+/* Lightbox modal */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background: rgba(3, 6, 16, 0.9);
+  backdrop-filter: blur(8px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.lightbox.open {
+  display: flex;
+}
+
+.lightbox-inner {
+  max-width: 920px;
+  width: 100%;
+  text-align: center;
+}
+
+.lightbox-inner img {
+  max-width: 100%;
+  max-height: 75vh;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+}
+
+.lightbox-caption {
+  margin-top: 14px;
+  color: #e2e8f0;
+  font-size: 0.95rem;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 22px;
+  right: 24px;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(15, 23, 42, 0.75);
+  color: #fff;
+  font-size: 1.4rem;
+  cursor: pointer;
+}
+
+/* ---------- CONTACT ---------- */
+.contact-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 36px;
+  backdrop-filter: blur(10px);
+  box-shadow: var(--shadow);
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.contact-item {
+  padding: 18px 20px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: rgba(148, 163, 184, 0.04);
+}
+
+.contact-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  display: block;
+  margin-bottom: 6px;
+}
+
+.contact-value {
+  font-size: 0.96rem;
+  font-weight: 500;
+  color: var(--text);
+  word-break: break-word;
+}
+
+.contact-value a:hover {
+  text-decoration: underline;
+}
+
+/* ---------- VISITOR COUNTER ---------- */
+.visitor-block {
+  margin-top: 32px;
+  padding-top: 28px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+}
+
+.visitor-block p {
+  font-family: var(--font-mono);
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.visitor-block img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* ---------- FOOTER ---------- */
+footer {
+  border-top: 1px solid var(--border);
+  padding: 36px 24px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.88rem;
+}
+
+.bg-credit {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  max-width: 680px;
+  margin: 10px auto 0;
+  line-height: 1.6;
+  opacity: 0.8;
+}
+
+/* ---------- REVEAL ANIMATION ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 860px) {
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  section {
+    padding: 72px 0;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+  }
+
+  nav {
+    position: fixed;
+    top: 68px;
+    left: 0;
+    right: 0;
+    background: var(--nav-bg);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--border);
+    padding: 18px 24px 24px;
+    transform: translateY(-120%);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.25s ease, opacity 0.25s ease;
+  }
+
+  nav.open {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  nav ul {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .contact-card,
+  .about-prose,
+  .profile-card {
+    padding: 24px;
+  }
+}
 </style>
 </head>
 
 <body>
 
-<div id="nasa-bg"></div>
-<canvas id="stars"></canvas>
+<div id="nasa-bg" aria-hidden="true"></div>
+<canvas id="stars" aria-hidden="true"></canvas>
 
-<button class="theme-toggle" id="themeToggle" aria-label="Toggle dark/light theme" type="button">
-  <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-  </svg>
-  <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-    <circle cx="12" cy="12" r="4.5"></circle>
-    <path d="M12 2.5v2.5M12 19v2.5M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2.5 12H5M19 12h2.5M4.2 19.8L6 18M18 6l1.8-1.8"></path>
-  </svg>
-</button>
+<header>
+  <div class="container nav-inner">
+    <a href="#" class="logo">
+      <span class="logo-dot" aria-hidden="true"></span>
+      Swarnendu Jana
+    </a>
 
-<nav>
-<div class="logo">Swarnendu Jana</div>
+    <div class="nav-right">
+      <nav id="siteNav" aria-label="Primary">
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#research">Research</a></li>
+          <li><a href="#publications">Publications</a></li>
+          <li><a href="#photography">Photography</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
 
-<ul>
-<li><a href="#about">About</a></li>
-<li><a href="#research">Research</a></li>
-<li><a href="#publications">Publications</a></li>
+      <div class="nav-actions">
+        <button class="icon-btn theme-toggle" id="themeToggle" aria-label="Toggle dark/light theme" type="button">
+          <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4.5"></circle>
+            <path d="M12 2.5v2.5M12 19v2.5M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2.5 12H5M19 12h2.5M4.2 19.8L6 18M18 6l1.8-1.8"></path>
+          </svg>
+        </button>
 
-<li><a href="#photography">Photography</a></li>
-<li><a href="#contact">Contact</a></li>
-</ul>
-</nav>
+        <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
 
-<section class="hero">
+<main>
 
-<h1>Swarnendu <span>Jana</span></h1>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero-content">
+      <div class="hero-badge">Observational High-Energy Astrophysics</div>
+      <h1>Swarnendu <span>Jana</span></h1>
+      <p class="hero-subtitle">
+        Probing extreme physics around accreting neutron stars, X-ray pulsars, and Low-Mass X-ray Binaries through multi-mission space-based X-ray observations.
+      </p>
 
-<p>
+      <div class="hero-cta">
+        <a href="#research" class="btn btn-primary">Explore Research</a>
+        <a href="#publications" class="btn btn-secondary">Publications</a>
+        <a href="#contact" class="btn btn-secondary">Contact</a>
+      </div>
 
-</p>
+      <div class="missions-strip" aria-label="Space X-ray Observatories">
+        <span class="missions-label">Observatories</span>
+        <span class="mission-tag">XMM-Newton</span>
+        <span class="mission-tag">NuSTAR</span>
+        <span class="mission-tag">NICER</span>
+        <span class="mission-tag">Swift</span>
+        <span class="mission-tag">Suzaku</span>
+        <span class="mission-tag">IXPE</span>
+      </div>
+    </div>
+  </section>
 
-<a href="#research" class="btn">Explore Research</a>
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-eyebrow">01 / Profile</span>
+        <h2 class="section-title">About Me</h2>
+      </div>
 
-</section>
+      <div class="about-grid reveal">
+        <div class="about-prose">
+          <p>
+            I am an observational high-energy astrophysicist specializing in the study of accreting compact objects, with a primary focus on neutron stars and X-ray pulsars. My research explores neutron stars in X-ray binary systems—cosmic laboratories that exhibit a highly diverse range of spectral and timing phenomena.
+          </p>
+          <p>
+            By analyzing these complex X-ray features from a purely observational perspective, I aim to probe the extreme physical environments on and around these stellar remnants. Specifically, my work centers on characterizing the observational X-ray properties of various Neutron Star Low-Mass X-ray Binaries (LMXBs), including both atoll and Z-track subclasses. To uncover these insights and decode the physics of accretion, I utilize high-quality data obtained from premier space-based X-ray observatories, including XMM-Newton, Suzaku, Swift, NuSTAR, and NICER.
+          </p>
+        </div>
 
-<section id="about">
+        <aside class="profile-card">
+          <h3>Research Snapshot</h3>
+          <ul class="profile-list">
+            <li>
+              <span class="profile-key">Affiliation</span>
+              <span class="profile-val">Visva-Bharati</span>
+            </li>
+            <li>
+              <span class="profile-key">Primary Focus</span>
+              <span class="profile-val">Neutron Star LMXBs (Atoll &amp; Z-track), X-ray Pulsars</span>
+            </li>
+            <li>
+              <span class="profile-key">Methodology</span>
+              <span class="profile-val">X-ray Spectroscopy, Timing &amp; Polarimetry</span>
+            </li>
+            <li>
+              <span class="profile-key">Academic Profile</span>
+              <span class="profile-val">
+                <a href="https://scholar.google.com/citations?user=l0LY3X0AAAAJ&hl=en" target="_blank" rel="noopener noreferrer">Google Scholar &nearr;</a>
+              </span>
+            </li>
+          </ul>
+        </aside>
+      </div>
+    </div>
+  </section>
 
-<h2 class="section-title">About Me</h2>
+  <!-- RESEARCH -->
+  <section id="research">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-eyebrow">02 / Focus Areas</span>
+        <h2 class="section-title">Research Interests</h2>
+      </div>
 
-<div class="about">
+      <div class="grid reveal">
+        <article class="card">
+          <span class="card-index">01</span>
+          <h3>Thermonuclear X-ray Bursts</h3>
+          <p>Investigating unstable nuclear burning on neutron star surfaces.</p>
+        </article>
 
-I am an observational high-energy astrophysicist specializing in the 
-study of accreting compact objects, 
-with a primary focus on neutron stars and X-ray pulsars. 
-My research explores neutron stars in X-ray binary 
-systems—fascinating cosmic laboratories that exhibit a highly diverse 
-range of spectral and timing phenomena.
+        <article class="card">
+          <span class="card-index">02</span>
+          <h3>Neutron Star Physics</h3>
+          <p>Photospheres, atmospheres, equation of state, and accretion processes.</p>
+        </article>
 
-By analyzing these complex X-ray features from a purely observational perspective, 
-I aim to probe the extreme physical 
-environments on and around these stellar remnants. Specifically, my work centers on 
-characterizing the observational X-ray properties
- of various Neutron Star Low-Mass X-ray Binaries (LMXBs), including both atoll and 
- Z-track subclasses. To uncover these insights and 
- decode the physics of accretion, I utilize high-quality data obtained from premier
-  space-based X-ray observatories, including XMM-Newton, 
- Suzaku, Swift, NuSTAR, and NICER.
+        <article class="card">
+          <span class="card-index">03</span>
+          <h3>XMM-Newton Analysis</h3>
+          <p>Timing and spectral analysis of compact objects.</p>
+        </article>
 
+        <article class="card">
+          <span class="card-index">04</span>
+          <h3>IXPE Polarimetry</h3>
+          <p>Exploring polarization signatures in high-energy sources.</p>
+        </article>
+
+        <article class="card">
+          <span class="card-index">05</span>
+          <h3>Accretion Physics</h3>
+          <p>Disk dynamics and energy release around compact objects.</p>
+        </article>
+
+        <article class="card">
+          <span class="card-index">06</span>
+          <h3>High-Energy Astrophysics</h3>
+          <p>Observational studies of extreme astrophysical environments.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PUBLICATIONS -->
+  <section id="publications">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-eyebrow">03 / Output</span>
+        <h2 class="section-title">Publications</h2>
+      </div>
+
+      <div class="pub-toolbar reveal">
+        <p>For the most up-to-date publication record and citation metrics, visit my Google Scholar profile.</p>
+        <a href="https://scholar.google.com/citations?user=l0LY3X0AAAAJ&hl=en" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+          View Google Scholar &nearr;
+        </a>
+      </div>
+
+      <div class="pub-list reveal">
+        <div class="pub">
+          <div class="pub-header">
+            <h3>Research Articles</h3>
+            <span class="pub-badge">Peer-Reviewed</span>
+          </div>
+          <p>Publication list will be updated here.</p>
+        </div>
+
+        <div class="pub">
+          <div class="pub-header">
+            <h3>Conference Proceedings</h3>
+            <span class="pub-badge">Talks &amp; Posters</span>
+          </div>
+          <p>Conference presentations and proceedings.</p>
+        </div>
+
+        <div class="pub">
+          <div class="pub-header">
+            <h3>Technical Reports</h3>
+            <span class="pub-badge">Notes &amp; Guides</span>
+          </div>
+          <p>Data analysis tutorials and research notes.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PHOTOGRAPHY -->
+  <section id="photography">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-eyebrow">04 / Gallery</span>
+        <h2 class="section-title">Photography</h2>
+      </div>
+
+      <div class="grid reveal">
+        <figure class="card photo-card" data-caption="Night Sky — Add a photo caption here.">
+          <div class="photo-frame">
+            <!-- Replace src with your own image, e.g. assets/photo1.jpg -->
+            <img src="assets/photo1.jpg" alt="Night sky photo" loading="lazy">
+          </div>
+          <figcaption class="photo-meta">
+            <h3>Night Sky</h3>
+            <p>Add a photo caption here.</p>
+          </figcaption>
+        </figure>
+
+        <figure class="card photo-card" data-caption="Observatory — Add a photo caption here.">
+          <div class="photo-frame">
+            <!-- Replace src with your own image, e.g. assets/photo2.jpg -->
+            <img src="assets/photo2.jpg" alt="Observatory photo" loading="lazy">
+          </div>
+          <figcaption class="photo-meta">
+            <h3>Observatory</h3>
+            <p>Add a photo caption here.</p>
+          </figcaption>
+        </figure>
+
+        <figure class="card photo-card" data-caption="Fieldwork — Add a photo caption here.">
+          <div class="photo-frame">
+            <!-- Replace src with your own image, e.g. assets/photo3.jpg -->
+            <img src="assets/photo3.jpg" alt="Fieldwork photo" loading="lazy">
+          </div>
+          <figcaption class="photo-meta">
+            <h3>Fieldwork</h3>
+            <p>Add a photo caption here.</p>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-eyebrow">05 / Connect</span>
+        <h2 class="section-title">Contact</h2>
+      </div>
+
+      <div class="contact-card reveal">
+        <div class="contact-grid">
+          <div class="contact-item">
+            <span class="contact-label">Name</span>
+            <span class="contact-value">Swarnendu Jana</span>
+          </div>
+
+          <div class="contact-item">
+            <span class="contact-label">Institution</span>
+            <span class="contact-value">Visva-Bharati</span>
+          </div>
+
+          <div class="contact-item">
+            <span class="contact-label">Email</span>
+            <span class="contact-value">
+              <a href="mailto:your-email@university.edu">your-email@university.edu</a>
+            </span>
+          </div>
+
+          <div class="contact-item">
+            <span class="contact-label">Google Scholar</span>
+            <span class="contact-value">
+              <a href="https://scholar.google.com/citations?user=l0LY3X0AAAAJ&hl=en" target="_blank" rel="noopener noreferrer">Scholar Profile &nearr;</a>
+            </span>
+          </div>
+
+          <div class="contact-item">
+            <span class="contact-label">ORCID</span>
+            <span class="contact-value">Add ORCID</span>
+          </div>
+        </div>
+
+        <!--
+          VISITOR COUNTER (by country):
+          1. Go to https://flagcounter.com/free (no signup needed)
+          2. Pick your flag size/style, click "Get your Flag Counter"
+          3. It gives you an HTML snippet like:
+               <a href="https://info.flagcounter.com/xxxx"><img src="https://s11.flagcounter.com/count2/xxxx/..." /></a>
+          4. Replace the FLAG COUNTER SNIPPET GOES HERE comment below with that exact snippet
+        -->
+        <div class="visitor-block">
+          <p>Total Visitors</p>
+          <img src="https://api.visitorbadge.io/api/visitors?path=swarnendujana-portfolio&label=Visitors&countColor=%2338bdf8&style=flat" alt="Visitor count">
+
+          <p>Visitors by Country</p>
+          <!-- FLAG COUNTER SNIPPET GOES HERE (see instructions above) -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- LIGHTBOX MODAL -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image preview">
+  <button class="lightbox-close" id="lightboxClose" aria-label="Close image preview" type="button">&times;</button>
+  <div class="lightbox-inner">
+    <img id="lightboxImg" src="" alt="">
+    <p class="lightbox-caption" id="lightboxCaption"></p>
+  </div>
 </div>
-
-</section>
-
-<section id="research">
-
-<h2 class="section-title">Research Interests</h2>
-
-<div class="grid">
-
-<div class="card">
-<h3>Thermonuclear X-ray Bursts</h3>
-<p>
-Investigating unstable nuclear burning on neutron star surfaces.
-</p>
-</div>
-
-<div class="card">
-<h3>Neutron Star Physics</h3>
-<p>
-Photospheres, atmospheres, equation of state, and accretion processes.
-</p>
-</div>
-
-<div class="card">
-<h3>XMM-Newton Analysis</h3>
-<p>
-Timing and spectral analysis of compact objects.
-</p>
-</div>
-
-<div class="card">
-<h3>IXPE Polarimetry</h3>
-<p>
-Exploring polarization signatures in high-energy sources.
-</p>
-</div>
-
-<div class="card">
-<h3>Accretion Physics</h3>
-<p>
-Disk dynamics and energy release around compact objects.
-</p>
-</div>
-
-<div class="card">
-<h3>High-Energy Astrophysics</h3>
-<p>
-Observational studies of extreme astrophysical environments.
-</p>
-</div>
-
-</div>
-
-</section>
-
-<section id="publications">
-
-<h2 class="section-title">Publications</h2>
-
-<div class="pub">
-<h3>Research Articles</h3>
-<p>
-Publication list will be updated here.
-</p>
-</div>
-
-<div class="pub">
-<h3>Conference Proceedings</h3>
-<p>
-Conference presentations and proceedings.
-</p>
-</div>
-
-<div class="pub">
-<h3>Technical Reports</h3>
-<p>
-Data analysis tutorials and research notes.
-</p>
-</div>
-
-
-
-<section id="photography">
-
-<h2 class="section-title">Photography</h2>
-
-<div class="grid">
-
-<div class="card photo-card">
-<!-- Replace src with your own image, e.g. assets/photo1.jpg -->
-<img src="assets/photo1.jpg" alt="Night sky photo">
-<h3>Night Sky</h3>
-<p>
-Add a photo caption here.
-</p>
-</div>
-
-<div class="card photo-card">
-<!-- Replace src with your own image, e.g. assets/photo2.jpg -->
-<img src="assets/photo2.jpg" alt="Observatory photo">
-<h3>Observatory</h3>
-<p>
-Add a photo caption here.
-</p>
-</div>
-
-<div class="card photo-card">
-<!-- Replace src with your own image, e.g. assets/photo3.jpg -->
-<img src="assets/photo3.jpg" alt="Fieldwork photo">
-<h3>Fieldwork</h3>
-<p>
-Add a photo caption here.
-</p>
-</div>
-
-</div>
-
-</section>
-
-<section id="contact">
-
-<h2 class="section-title">Contact</h2>
-
-<div class="contact">
-
-<p><strong>Name:</strong> Swarnendu Jana</p>
-
-<p><strong>Institution:</strong> visva bharati</p>
-
-<p><strong>Email:</strong> your-email@university.edu</p>
-
-<p><strong>Google Scholar:</strong> https://scholar.google.com/citations?user=l0LY3X0AAAAJ&hl=en</p>
-
-<p><strong>ORCID:</strong> Add ORCID</p>
-
-<!--
-  VISITOR COUNTER (by country):
-  1. Go to https://flagcounter.com/free (no signup needed)
-  2. Pick your flag size/style, click "Get your Flag Counter"
-  3. It gives you an HTML snippet like:
-     <a href="https://info.flagcounter.com/xxxx"><img src="https://s11.flagcounter.com/count2/xxxx/..." /></a>
-  4. Replace the <!-- FLAG COUNTER SNIPPET GOES HERE --> comment below with that exact snippet
--->
-<div class="visitor-block">
-
-  <p>Total visitors</p>
-  <!--
-    Simple total-visitor badge, no signup required.
-    "swarnendujana-portfolio" is just a unique tracking key -- change it to
-    anything you like (e.g. your GitHub username + repo name) so it doesn't
-    collide with anyone else's counter.
-  -->
-  <img src="https://api.visitorbadge.io/api/visitors?path=swarnendujana-portfolio&label=Visitors&countColor=%234cc9f0&style=flat" alt="Visitor count" />
-
-  <p>Visitors by country</p>
-  <!-- FLAG COUNTER SNIPPET GOES HERE (see instructions above) -->
-
-</div>
-
-</div>
-
-</section>
 
 <footer>
-
-© 2026 Swarnendu Jana | High-Energy Astrophysics Research
-
+  <div class="container">
+    <p>&copy; 2026 Swarnendu Jana &middot; High-Energy Astrophysics Research</p>
+    <p class="bg-credit">Background visualization: NASA accretion disk and corona animation.</p>
+  </div>
 </footer>
 
 <script>
-
+// ---------- STARFIELD CANVAS ----------
 const canvas = document.getElementById("stars");
 const ctx = canvas.getContext("2d");
+let stars = [];
 
-canvas.width = window.innerWidth;
-canvas.height = window.innerHeight;
+function initCanvas() {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = window.innerWidth * dpr;
+  canvas.height = window.innerHeight * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-let stars=[];
-
-for(let i=0;i<250;i++){
-
-stars.push({
-x:Math.random()*canvas.width,
-y:Math.random()*canvas.height,
-r:Math.random()*2,
-v:Math.random()*0.5
-});
-
+  const count = Math.min(200, Math.floor((window.innerWidth * window.innerHeight) / 7500));
+  stars = Array.from({ length: count }, () => ({
+    x: Math.random() * window.innerWidth,
+    y: Math.random() * window.innerHeight,
+    r: Math.random() * 1.4 + 0.3,
+    v: Math.random() * 0.25 + 0.08,
+    a: Math.random() * 0.65 + 0.25
+  }));
 }
 
-function animate(){
+function animateStars() {
+  ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+  const isLight = document.documentElement.getAttribute("data-theme") === "light";
 
-ctx.clearRect(0,0,canvas.width,canvas.height);
+  for (const star of stars) {
+    ctx.beginPath();
+    ctx.arc(star.x, star.y, star.r, 0, Math.PI * 2);
+    ctx.fillStyle = isLight
+      ? `rgba(15, 23, 42, ${star.a * 0.25})`
+      : `rgba(226, 232, 240, ${star.a})`;
+    ctx.fill();
 
-ctx.fillStyle="white";
-
-stars.forEach(star=>{
-
-ctx.beginPath();
-ctx.arc(star.x,star.y,star.r,0,Math.PI*2);
-ctx.fill();
-
-star.y += star.v;
-
-if(star.y>canvas.height){
-star.y=0;
-star.x=Math.random()*canvas.width;
+    star.y += star.v;
+    if (star.y > window.innerHeight) {
+      star.y = 0;
+      star.x = Math.random() * window.innerWidth;
+    }
+  }
+  requestAnimationFrame(animateStars);
 }
 
+initCanvas();
+animateStars();
+window.addEventListener("resize", initCanvas);
+
+// ---------- THEME TOGGLE ----------
+document.getElementById("themeToggle").addEventListener("click", () => {
+  const current = document.documentElement.getAttribute("data-theme");
+  const next = current === "light" ? "dark" : "light";
+  document.documentElement.setAttribute("data-theme", next);
+  localStorage.setItem("theme", next);
 });
 
-requestAnimationFrame(animate);
+// ---------- MOBILE NAV ----------
+const menuToggle = document.getElementById("menuToggle");
+const siteNav = document.getElementById("siteNav");
 
+menuToggle.addEventListener("click", () => {
+  const open = siteNav.classList.toggle("open");
+  menuToggle.setAttribute("aria-expanded", String(open));
+});
+
+siteNav.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", () => {
+    siteNav.classList.remove("open");
+    menuToggle.setAttribute("aria-expanded", "false");
+  });
+});
+
+// ---------- SCROLL REVEAL ----------
+const revealEls = document.querySelectorAll(".reveal");
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("visible");
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12 });
+
+revealEls.forEach(el => revealObserver.observe(el));
+
+// ---------- PHOTO LIGHTBOX ----------
+const lightbox = document.getElementById("lightbox");
+const lightboxImg = document.getElementById("lightboxImg");
+const lightboxCaption = document.getElementById("lightboxCaption");
+
+document.querySelectorAll(".photo-card").forEach(card => {
+  card.addEventListener("click", () => {
+    const img = card.querySelector("img");
+    lightboxImg.src = img.src;
+    lightboxImg.alt = img.alt;
+    lightboxCaption.textContent = card.dataset.caption || img.alt;
+    lightbox.classList.add("open");
+  });
+});
+
+function closeLightbox() {
+  lightbox.classList.remove("open");
 }
 
-animate();
-
-window.addEventListener("resize",()=>{
-
-canvas.width=window.innerWidth;
-canvas.height=window.innerHeight;
-
+document.getElementById("lightboxClose").addEventListener("click", closeLightbox);
+lightbox.addEventListener("click", (e) => {
+  if (e.target === lightbox) closeLightbox();
 });
-
-// THEME TOGGLE
-document.getElementById('themeToggle').addEventListener('click', function(){
-    var current = document.documentElement.getAttribute('data-theme');
-    var next = current === 'light' ? 'dark' : 'light';
-    document.documentElement.setAttribute('data-theme', next);
-    localStorage.setItem('theme', next);
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") closeLightbox();
 });
-
 </script>
 
 </body>
