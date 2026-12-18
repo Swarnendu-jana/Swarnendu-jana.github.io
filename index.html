@@ -535,7 +535,7 @@ section {
   justify-content: space-between;
   align-items: center;
   gap: 16px;
-  margin-bottom: 24px;
+  margin-bottom: 22px;
   padding: 18px 24px;
   background: var(--surface);
   border: 1px solid var(--border);
@@ -548,32 +548,63 @@ section {
   color: var(--text-dim);
 }
 
-.pub-list {
-  display: grid;
-  gap: 18px;
+.pub-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 28px;
 }
 
-.pub {
-  padding: 26px 28px;
-  background: var(--surface);
+.pub-filter-btn {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  padding: 7px 14px;
+  border-radius: 999px;
   border: 1px solid var(--border);
-  border-left: 3px solid var(--accent);
-  border-radius: 14px;
-  backdrop-filter: blur(10px);
-  box-shadow: var(--shadow);
+  background: var(--surface);
+  color: var(--text-dim);
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
 }
 
-.pub-header {
+.pub-filter-btn:hover {
+  border-color: var(--accent);
+  color: var(--text);
+}
+
+.pub-filter-btn.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-text);
+  font-weight: 500;
+}
+
+.pub-group {
+  margin-bottom: 34px;
+}
+
+.pub-group:last-child {
+  margin-bottom: 0;
+}
+
+.pub-group[hidden],
+.pub-drawer[hidden] {
+  display: none;
+}
+
+.pub-group-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  margin-bottom: 8px;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
 }
 
-.pub h3 {
+.pub-group-header h3 {
   font-family: var(--font-display);
-  font-size: 1.15rem;
+  font-size: 1.2rem;
   color: var(--text);
 }
 
@@ -582,13 +613,173 @@ section {
   font-size: 0.72rem;
   color: var(--text-muted);
   border: 1px solid var(--border);
-  padding: 2px 9px;
+  padding: 2px 10px;
   border-radius: 999px;
 }
 
-.pub p {
+.pub-list {
+  display: grid;
+  gap: 16px;
+}
+
+.pub-entry {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 16px;
+  padding: 24px 26px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: 14px;
+  backdrop-filter: blur(10px);
+  box-shadow: var(--shadow);
+  transition: border-color 0.25s ease, transform 0.25s ease, background 0.25s ease;
+}
+
+.pub-entry:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-hover);
+  border-left-color: var(--accent);
+  background: var(--surface-hover);
+}
+
+.pub-num {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--accent);
+  padding-top: 3px;
+  min-width: 28px;
+}
+
+.pub-title {
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+
+.pub-authors {
+  font-size: 0.93rem;
   color: var(--text-dim);
-  font-size: 0.95rem;
+  line-height: 1.6;
+  margin-bottom: 4px;
+}
+
+.author-self {
+  color: var(--text);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 3px;
+}
+
+.pub-venue {
+  font-size: 0.89rem;
+  color: var(--text-muted);
+  margin-bottom: 14px;
+}
+
+.pub-venue em {
+  color: var(--text-dim);
+  font-style: italic;
+}
+
+.pub-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pub-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  padding: 5px 11px;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: rgba(148, 163, 184, 0.06);
+  color: var(--text-dim);
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+}
+
+.pub-btn:hover {
+  border-color: var(--accent);
+  color: var(--text);
+}
+
+.pub-btn.doi {
+  border-color: var(--border-hover);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.pub-btn.doi:hover {
+  background: var(--accent);
+  color: var(--accent-text);
+}
+
+.pub-drawer {
+  margin-top: 14px;
+  padding: 16px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: rgba(5, 8, 20, 0.35);
+  font-size: 0.89rem;
+  color: var(--text-dim);
+  line-height: 1.65;
+}
+
+html[data-theme="light"] .pub-drawer {
+  background: rgba(15, 23, 42, 0.04);
+}
+
+.bibtex-wrap {
+  position: relative;
+}
+
+.bibtex-wrap pre {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  line-height: 1.55;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+  color: var(--text-dim);
+  padding-right: 76px;
+}
+
+.copy-btn {
+  position: absolute;
+  top: 0;
+  right: 0;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.copy-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.pub-placeholder {
+  padding: 20px 24px;
+  background: var(--surface);
+  border: 1px dashed var(--border);
+  border-radius: 14px;
+  color: var(--text-muted);
+  font-size: 0.93rem;
 }
 
 /* ---------- PHOTOGRAPHY ---------- */
@@ -722,7 +913,7 @@ section {
   text-decoration: underline;
 }
 
-/* ---------- VISITOR COUNTER & MAP ---------- */
+/* ---------- VISITOR COUNTER & FLAGS ---------- */
 .visitor-block {
   margin-top: 32px;
   padding-top: 28px;
@@ -745,31 +936,18 @@ section {
 .visitor-block img {
   max-width: 100%;
   height: auto;
-  border-radius: 6px;
+  display: block;
 }
 
 .visitor-map-slot {
-  width: 100%;
-  max-width: 420px;
-  min-height: 90px;
-  padding: 14px;
-  border-radius: 12px;
-  border: 1px dashed var(--border);
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  flex-direction: column;
-  gap: 6px;
-  font-size: 0.85rem;
-  color: var(--text-muted);
-}
-
-.visitor-map-slot:has(a),
-.visitor-map-slot:has(img),
-.visitor-map-slot:has(script),
-.visitor-map-slot:has(iframe) {
-  border-style: solid;
-  padding: 10px;
+  max-width: 100%;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  line-height: 0;
 }
 
 /* ---------- FOOTER ---------- */
@@ -858,6 +1036,14 @@ footer {
   .about-prose,
   .profile-card {
     padding: 24px;
+  }
+}
+
+@media (max-width: 600px) {
+  .pub-entry {
+    grid-template-columns: 1fr;
+    gap: 6px;
+    padding: 20px;
   }
 }
 </style>
@@ -1031,37 +1217,103 @@ footer {
       </div>
 
       <div class="pub-toolbar reveal">
-        <p>For the most up-to-date publication record and citation metrics, visit my Google Scholar profile.</p>
+        <p>For the complete publication record and citation metrics, visit my Google Scholar profile.</p>
         <a href="https://scholar.google.com/citations?user=l0LY3X0AAAAJ&hl=en" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
           View Google Scholar &nearr;
         </a>
       </div>
 
-      <div class="pub-list reveal">
-        <div class="pub">
-          <div class="pub-header">
-            <h3>Research Articles</h3>
-            <span class="pub-badge">Peer-Reviewed</span>
-          </div>
-          <p>Publication list will be updated here.</p>
+      <!-- Category Filter Tabs -->
+      <div class="pub-filters reveal" role="tablist" aria-label="Filter publications">
+        <button class="pub-filter-btn active" type="button" data-filter="all" role="tab" aria-selected="true">All</button>
+        <button class="pub-filter-btn" type="button" data-filter="articles" role="tab" aria-selected="false">Research Articles</button>
+        <button class="pub-filter-btn" type="button" data-filter="proceedings" role="tab" aria-selected="false">Conference Proceedings</button>
+        <button class="pub-filter-btn" type="button" data-filter="reports" role="tab" aria-selected="false">Technical Reports</button>
+      </div>
+
+      <!-- RESEARCH ARTICLES -->
+      <div class="pub-group reveal" data-category="articles">
+        <div class="pub-group-header">
+          <h3>Research Articles</h3>
+          <span class="pub-badge">Peer-Reviewed</span>
         </div>
 
-        <div class="pub">
-          <div class="pub-header">
-            <h3>Conference Proceedings</h3>
-            <span class="pub-badge">Talks &amp; Posters</span>
-          </div>
-          <p>Conference presentations and proceedings.</p>
-        </div>
+        <div class="pub-list">
+          <article class="pub-entry">
+            <span class="pub-num">[1]</span>
+            <div>
+              <h4 class="pub-title">[Paper Title — Paste from MNRAS]</h4>
+              <p class="pub-authors">
+                <span class="author-self">Swarnendu Jana</span>, Co-author 1, Co-author 2
+              </p>
+              <p class="pub-venue">
+                <em>Monthly Notices of the Royal Astronomical Society</em>, Vol. [XXX], Issue [X], pp. [XXXX–XXXX] ([YEAR])
+              </p>
 
-        <div class="pub">
-          <div class="pub-header">
-            <h3>Technical Reports</h3>
-            <span class="pub-badge">Notes &amp; Guides</span>
-          </div>
-          <p>Data analysis tutorials and research notes.</p>
+              <div class="pub-actions">
+                <a class="pub-btn doi" href="https://doi.org/10.1093/mnras/staf183" target="_blank" rel="noopener noreferrer">
+                  DOI: 10.1093/mnras/staf183 &nearr;
+                </a>
+                <!-- Uncomment once you add your arXiv ID:
+                <a class="pub-btn" href="https://arxiv.org/abs/XXXX.XXXXX" target="_blank" rel="noopener noreferrer">
+                  arXiv:XXXX.XXXXX &nearr;
+                </a>
+                -->
+                <button class="pub-btn" type="button" data-toggle="abs-1" aria-expanded="false" aria-controls="abs-1">
+                  Abstract
+                </button>
+                <button class="pub-btn" type="button" data-toggle="bib-1" aria-expanded="false" aria-controls="bib-1">
+                  BibTeX
+                </button>
+              </div>
+
+              <div class="pub-drawer" id="abs-1" hidden>
+                Paste the paper abstract here.
+              </div>
+
+              <div class="pub-drawer" id="bib-1" hidden>
+                <div class="bibtex-wrap">
+                  <button class="copy-btn" type="button">Copy</button>
+<pre>@article{jana_staf183,
+  author  = {Jana, Swarnendu and {Co-author 1} and {Co-author 2}},
+  title   = {{Paper Title}},
+  journal = {Monthly Notices of the Royal Astronomical Society},
+  year    = {YEAR},
+  volume  = {VOL},
+  pages   = {PAGES},
+  doi     = {10.1093/mnras/staf183}
+}</pre>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Duplicate the <article class="pub-entry">...</article> block above to add more papers -->
         </div>
       </div>
+
+      <!-- CONFERENCE PROCEEDINGS -->
+      <div class="pub-group reveal" data-category="proceedings">
+        <div class="pub-group-header">
+          <h3>Conference Proceedings</h3>
+          <span class="pub-badge">Talks &amp; Posters</span>
+        </div>
+        <div class="pub-placeholder">
+          Conference presentations and proceedings will be added here.
+        </div>
+      </div>
+
+      <!-- TECHNICAL REPORTS -->
+      <div class="pub-group reveal" data-category="reports">
+        <div class="pub-group-header">
+          <h3>Technical Reports</h3>
+          <span class="pub-badge">Notes &amp; Guides</span>
+        </div>
+        <div class="pub-placeholder">
+          Data analysis tutorials and research notes will be added here.
+        </div>
+      </div>
+
     </div>
   </section>
 
@@ -1156,8 +1408,9 @@ footer {
 
           <p>Visitors by Country</p>
           <div class="visitor-map-slot" id="visitorMap">
-            <!-- PASTE YOUR FLAG COUNTER (FLAG MAP) OR MAPMYVISITORS EMBED SNIPPET HERE -->
-            <span>Paste your Flag Map or MapMyVisitors embed code inside <code>#visitorMap</code> to display the live map.</span>
+            <a href="https://info.flagcounter.com/0Li9" target="_blank" rel="noopener noreferrer">
+              <img src="https://s05.flagcounter.com/count2/0Li9/bg_FFFFFF/txt_000000/border_CCCCCC/columns_2/maxflags_10/viewers_0/labels_0/pageviews_0/flags_0/percent_0/" alt="Flag Counter">
+            </a>
           </div>
         </div>
       </div>
@@ -1189,7 +1442,6 @@ if (bgVideo) {
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     bgVideo.pause();
   }
-  // Hide broken video element cleanly so fallback background GIF stays visible
   const sources = bgVideo.querySelectorAll("source");
   let failedSources = 0;
   sources.forEach(src => {
@@ -1284,6 +1536,56 @@ const revealObserver = new IntersectionObserver((entries) => {
 }, { threshold: 0.12 });
 
 revealEls.forEach(el => revealObserver.observe(el));
+
+// ---------- PUBLICATIONS FILTERS, DRAWERS & BIBTEX COPY ----------
+const pubFilterBtns = document.querySelectorAll(".pub-filter-btn");
+const pubGroups = document.querySelectorAll(".pub-group");
+
+pubFilterBtns.forEach(btn => {
+  btn.addEventListener("click", () => {
+    const filter = btn.dataset.filter;
+    pubFilterBtns.forEach(b => {
+      const isActive = b === btn;
+      b.classList.toggle("active", isActive);
+      b.setAttribute("aria-selected", String(isActive));
+    });
+    pubGroups.forEach(group => {
+      const shouldHide = filter !== "all" && group.dataset.category !== filter;
+      group.hidden = shouldHide;
+      if (!shouldHide) {
+        group.classList.add("visible");
+      }
+    });
+  });
+});
+
+document.querySelectorAll("[data-toggle]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const targetId = btn.dataset.toggle;
+    const drawer = document.getElementById(targetId);
+    const entry = btn.closest(".pub-entry");
+    const wasHidden = drawer.hidden;
+
+    entry.querySelectorAll(".pub-drawer").forEach(d => { d.hidden = true; });
+    entry.querySelectorAll("[data-toggle]").forEach(b => { b.setAttribute("aria-expanded", "false"); });
+
+    drawer.hidden = !wasHidden;
+    btn.setAttribute("aria-expanded", String(wasHidden));
+  });
+});
+
+document.querySelectorAll(".copy-btn").forEach(btn => {
+  btn.addEventListener("click", async () => {
+    const code = btn.nextElementSibling.textContent;
+    try {
+      await navigator.clipboard.writeText(code);
+      btn.textContent = "Copied!";
+    } catch {
+      btn.textContent = "Select & Copy";
+    }
+    setTimeout(() => { btn.textContent = "Copy"; }, 1800);
+  });
+});
 
 // ---------- PHOTO LIGHTBOX ----------
 const lightbox = document.getElementById("lightbox");
